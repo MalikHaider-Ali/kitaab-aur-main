@@ -202,6 +202,13 @@ export default function BookDetailPage() {
                 {book.owner_city}، پاکستان
               </p>
             </div>
+            <Link
+            href={`/book/${book.id}/edit`}
+            className="mt-3 inline-flex items-center gap-2 text-sm text-on-surface-variant hover:text-primary font-urdu-body"
+          >
+            <span className="material-symbols-outlined text-base">sync_alt</span>
+            کیا یہ آپ کی کتاب ہے؟ دستیابی کی حیثیت تبدیل کریں
+          </Link>
           </div>
         </FadeIn>
 

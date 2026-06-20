@@ -134,6 +134,26 @@ export async function createBook(book: NewBook): Promise<Book> {
   return data;
 }
 
+/**
+ * Update an existing book listing. Call only after verifying the visitor's
+ * entered phone number matches the listing's owner_phone (see the edit page) —
+ * this function itself does not check identity.
+ */
+export async function updateBook(
+  id: string,
+  updates: Partial<NewBook>
+): Promise<Book> {
+  const { data, error } = await supabase
+    .from("books")
+    .update(updates)
+    .eq("id", id)
+    .select()
+    .single();
+
+  if (error) throw error;
+  return data;
+}
+
 /** Upload a book cover/gallery image to Supabase Storage, return its public URL. */
 export async function uploadBookImage(file: File): Promise<string> {
   const ext = file.name.split(".").pop();
