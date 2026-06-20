@@ -100,7 +100,10 @@ export default function HomePage() {
       {/* Book Grid */}
       <section className="max-w-container-max mx-auto px-margin-mobile md:px-stack-lg mt-stack-md">
         <div className="flex items-center justify-between mb-6">
-          <Link href="/search" className="text-sm text-primary font-urdu-body hover:underline">
+          <Link
+            href="/search"
+            className="text-sm font-urdu-body text-on-primary bg-primary px-4 py-2 rounded-full hover:bg-primary/90 transition-colors"
+          >
             سب دیکھیں
           </Link>
           <h2 className="font-urdu-title text-headline-md text-primary">
@@ -123,7 +126,8 @@ export default function HomePage() {
           </p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {books.map((book, i) => (
+            
+            {books.slice(0,9).map((book, i) => (
               <FadeIn key={book.id} delay={i * 0.05}>
                 <BookCard book={book} />
               </FadeIn>
