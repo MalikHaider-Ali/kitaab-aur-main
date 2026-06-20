@@ -67,8 +67,7 @@ export default function HomePage() {
               اپنی کتاب کا سفر شروع کریں
             </h1>
             <p className="font-urdu-body text-primary-fixed-dim max-w-2xl mb-6">
-              ایک نٸ جگہ جہاں اردو کتابیں نئی منزلوں میں جاتی ہیں اور کہانیاں
-              کبھی ختم نہیں ہوتیں۔
+             ایک نئی جگہ جہاں اردو کتابیں نئی منزلوں میں جاتی ہیں اور کہانیاں کبھی ختم نہیں ہوتیں۔
             </p>
             <div className="flex flex-row-reverse gap-4 flex-wrap">
               <Link
