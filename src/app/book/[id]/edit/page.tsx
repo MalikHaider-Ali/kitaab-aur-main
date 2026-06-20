@@ -15,10 +15,10 @@ export default function EditBookPage() {
   const [loading, setLoading] = useState(true);
   const [book, setBook] = useState<Book | null>(null);
 
-  // Phone verification gate
-  const [verified, setVerified] = useState(false);
-  const [phoneAttempt, setPhoneAttempt] = useState("");
-  const [verifyError, setVerifyError] = useState<string | null>(null);
+  // PIN verification gate
+const [verified, setVerified] = useState(false);
+const [pinAttempt, setPinAttempt] = useState("");
+const [verifyError, setVerifyError] = useState<string | null>(null);
 
   // Form fields (populated once verified)
   const [imageFile, setImageFile] = useState<File | null>(null);
@@ -46,35 +46,31 @@ export default function EditBookPage() {
       .finally(() => setLoading(false));
   }, [id]);
 
-  function normalizePhone(p: string) {
-    return p.replace(/[\s-]/g, "");
-  }
+function handleVerify(e: React.FormEvent) {
+  e.preventDefault();
+  setVerifyError(null);
+  if (!book) return;
 
-  function handleVerify(e: React.FormEvent) {
-    e.preventDefault();
-    setVerifyError(null);
-    if (!book) return;
-
-    if (normalizePhone(phoneAttempt) === normalizePhone(book.owner_phone)) {
-      setVerified(true);
-      // Pre-fill form with existing listing data
-      setTitleUrdu(book.title_urdu);
-      setTitleRoman(book.title_roman ?? "");
-      setAuthor(book.author);
-      setGenre(book.genre);
-      setCondition(book.condition);
-      setPrice(book.rental_price ? String(book.rental_price) : "");
-      setAvailable(book.availability === "دستیاب ہے");
-      setOwnerName(book.owner_name);
-      setOwnerCity(book.owner_city);
-      setDescription(book.description ?? "");
-      setImagePreview(book.cover_image_url);
-    } else {
-      setVerifyError(
-        "یہ فون نمبر اس کتاب کے ریکارڈ سے مطابقت نہیں رکھتا۔ براہ کرم وہی نمبر درج کریں جو لسٹنگ کے وقت دیا گیا تھا۔"
-      );
-    }
+  if (pinAttempt.trim() === book.edit_pin) {
+    setVerified(true);
+    // Pre-fill form with existing listing data
+    setTitleUrdu(book.title_urdu);
+    setTitleRoman(book.title_roman ?? "");
+    setAuthor(book.author);
+    setGenre(book.genre);
+    setCondition(book.condition);
+    setPrice(book.rental_price ? String(book.rental_price) : "");
+    setAvailable(book.availability === "دستیاب ہے");
+    setOwnerName(book.owner_name);
+    setOwnerCity(book.owner_city);
+    setDescription(book.description ?? "");
+    setImagePreview(book.cover_image_url);
+  } else {
+    setVerifyError(
+      "غلط پن کوڈ۔ براہ کرم وہی پن درج کریں جو لسٹنگ کے وقت سیٹ کیا گیا تھا۔"
+    );
   }
+}
 
   function handleImageChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -146,7 +142,7 @@ export default function EditBookPage() {
     );
   }
 
-  // --- Phone verification gate ---
+  // --- PIN verification gate ---
   if (!verified) {
     return (
       <div className="pb-20 px-margin-mobile md:px-0" dir="rtl">
@@ -158,19 +154,21 @@ export default function EditBookPage() {
             لسٹنگ میں ترمیم کریں
           </h1>
           <p className="font-urdu-body text-on-surface-variant mb-6">
-            تصدیق کے لیے وہی رابطہ نمبر درج کریں جو &quot;{book.title_urdu}&quot;
-            لسٹ کرتے وقت دیا گیا تھا۔
-          </p>
-          <form onSubmit={handleVerify} className="space-y-4">
-            <input
-              dir="ltr"
-              type="tel"
-              required
-              value={phoneAttempt}
-              onChange={(e) => setPhoneAttempt(e.target.value)}
-              placeholder="03XX-XXXXXXX"
-              className="input-underline w-full py-2 text-center font-urdu-body bg-transparent"
-            />
+  تصدیق کے لیے وہی 4 ہندسوں کا پن کوڈ درج کریں جو &quot;{book.title_urdu}&quot;
+  لسٹ کرتے وقت سیٹ کیا گیا تھا۔
+</p>
+<form onSubmit={handleVerify} className="space-y-4">
+  <input
+    dir="ltr"
+    type="text"
+    inputMode="numeric"
+    maxLength={4}
+    required
+    value={pinAttempt}
+    onChange={(e) => setPinAttempt(e.target.value.replace(/\D/g, ""))}
+    placeholder="1234"
+    className="input-underline w-full py-2 text-center font-urdu-body bg-transparent text-2xl tracking-[0.5em]"
+  />
             {verifyError && (
               <p className="text-error text-sm font-urdu-body">{verifyError}</p>
             )}

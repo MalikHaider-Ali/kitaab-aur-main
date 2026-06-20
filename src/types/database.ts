@@ -22,6 +22,7 @@ export interface Book {
   owner_name: string;
   owner_phone: string;
   owner_city: string;
+  edit_pin: string;
 
   cover_image_url: string | null;
   gallery_image_urls: string[] | null;

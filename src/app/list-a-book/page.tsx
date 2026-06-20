@@ -19,6 +19,7 @@ export default function ListABookPage() {
   const [ownerName, setOwnerName] = useState("");
   const [ownerPhone, setOwnerPhone] = useState("");
   const [ownerCity, setOwnerCity] = useState(CITIES[0]);
+  const [editPin, setEditPin] = useState("");
   const [description, setDescription] = useState("");
 
   const [submitting, setSubmitting] = useState(false);
@@ -45,6 +46,7 @@ export default function ListABookPage() {
     setOwnerName("");
     setOwnerPhone("");
     setOwnerCity(CITIES[0]);
+    setEditPin("");
     setDescription("");
   }
 
@@ -59,6 +61,11 @@ export default function ListABookPage() {
     const phonePattern = /^0\d{2,4}-?\d{6,8}$/;
     if (!phonePattern.test(ownerPhone.trim())) {
       setError("براہ کرم درست فون نمبر درج کریں (مثلاً 03XX-XXXXXXX)۔");
+      return;
+    }
+    const pinPattern = /^\d{4}$/;
+    if (!pinPattern.test(editPin.trim())) {
+      setError("براہ کرم 4 ہندسوں کا پن کوڈ درج کریں (مثلاً 1234)۔ یہ بعد میں ترمیم کے لیے درکار ہوگا۔");
       return;
     }
 
@@ -84,6 +91,7 @@ export default function ListABookPage() {
         owner_name: ownerName.trim(),
         owner_phone: ownerPhone.trim(),
         owner_city: ownerCity,
+        edit_pin: editPin.trim(),
         cover_image_url: coverUrl,
         gallery_image_urls: [],
       });
@@ -362,6 +370,25 @@ export default function ListABookPage() {
                     </option>
                   ))}
                 </select>
+              </div>
+              <div className="flex flex-col">
+                <label className="font-urdu-body text-on-surface-variant mb-2">
+                  پن کوڈ (4 ہندسے)
+                </label>
+                <input
+                  className="input-underline py-2 font-urdu-body text-left bg-transparent"
+                  dir="ltr"
+                  placeholder="1234"
+                  required
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={4}
+                  value={editPin}
+                  onChange={(e) => setEditPin(e.target.value.replace(/\D/g, ""))}
+                />
+                <p className="text-xs text-on-surface-variant mt-1 font-urdu-body">
+                  یہ کوڈ یاد رکھیں — بعد میں لسٹنگ میں ترمیم کرنے کے لیے درکار ہوگا
+                </p>
               </div>
             </div>
           </div>
